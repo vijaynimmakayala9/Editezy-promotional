@@ -1,15 +1,12 @@
 import React, { useState } from "react";
-import { BiCheck } from "react-icons/bi"; // Import check icon
-import { BiX } from "react-icons/bi"; // Import the X icon for closing popup
+import { BiCheck, BiX, BiArrowBack } from "react-icons/bi";
+import { useNavigate } from "react-router-dom";
 
 const PricingCart = () => {
   const [showPopup, setShowPopup] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState("");
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", phone: "", message: "" });
+  const navigate = useNavigate();
 
   const handleChoosePlan = (planName) => {
     setSelectedPlan(planName);
@@ -26,7 +23,6 @@ const PricingCart = () => {
     console.log("Submit button clicked, but no action taken.");
   };
 
-  // Define the single plan with all features included
   const planDetails = {
     name: "Poster Design Plan",
     price: "499.00",
@@ -42,24 +38,44 @@ const PricingCart = () => {
       "High-Quality Design Files for Print & Web",
       "24/7 Customer Support",
       "Free Consultation for Design Ideas",
-      "Access to Premium Templates", // New feature added
-      "Multiple File Formats for Download", // New feature added
-      "Design Customization Options", // New feature added
-      "Priority Support", // New feature added
-      "Exclusive Updates on New Templates" // New feature added
+      "Access to Premium Templates",
+      "Multiple File Formats for Download",
+      "Design Customization Options",
+      "Priority Support",
+      "Exclusive Updates on New Templates",
     ],
   };
 
   return (
     <div className="bg-gray-100 min-h-screen py-8 flex justify-center items-center">
       <div className="container mx-auto px-6 sm:px-8 grid grid-cols-1 gap-8 justify-center">
-        {/* Title and Divider */}
-        <div className="col-span-full text-center mb-8">
-          <h2 className="text-3xl font-semibold text-blue-600">Choose Your Poster Design Plan</h2>
-          <div className="h-px bg-purple-600 w-24 mx-auto"></div>
+
+        {/* Header with Back Button */}
+        <div className="col-span-full flex items-center justify-between mb-2">
+          <button
+            onClick={() => navigate(-1)}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white border border-purple-200 text-purple-700 font-medium text-sm shadow-sm hover:bg-purple-50 hover:border-purple-400 hover:shadow-md transition-all duration-200 group"
+          >
+            <BiArrowBack
+              size={18}
+              className="group-hover:-translate-x-1 transition-transform duration-200"
+            />
+            Back
+          </button>
+
+          {/* Title centered */}
+          <div className="text-center flex-1">
+            <h2 className="text-3xl font-semibold text-blue-600">
+              Choose Your Poster Design Plan
+            </h2>
+            <div className="h-px bg-purple-600 w-24 mx-auto mt-2" />
+          </div>
+
+          {/* Spacer to balance the back button */}
+          <div className="w-20" />
         </div>
 
-        {/* Single Plan */}
+        {/* Single Plan Card */}
         <div className="bg-white border-2 border-purple-600 rounded-xl p-4 relative w-full max-w-xs mx-auto">
           <div className="text-left mb-6">
             <div className="text-2xl font-bold text-blue-900 mb-2 mt-8">{planDetails.name}</div>
@@ -80,26 +96,24 @@ const PricingCart = () => {
               Choose Plan
             </div>
           </div>
-          <div className="my-4 h-px bg-gray-400 w-full mx-auto"></div>
+          <div className="my-4 h-px bg-gray-400 w-full mx-auto" />
           <div className="space-y-2 mt-4">
-            <div>
-              <h3 className="text-sm font-semibold text-purple-800 mb-2">Top Features</h3>
-              <ul className="list-disc pl-4 text-sm text-gray-600 space-y-1">
-                {planDetails.features.map((item, itemIndex) => (
-                  <li key={itemIndex} className="flex items-center">
-                    <BiCheck className="text-purple-600 text-xs mr-2" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <h3 className="text-sm font-semibold text-purple-800 mb-2">Top Features</h3>
+            <ul className="list-disc pl-4 text-sm text-gray-600 space-y-1">
+              {planDetails.features.map((item, i) => (
+                <li key={i} className="flex items-center">
+                  <BiCheck className="text-purple-600 text-xs mr-2 flex-shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Plan Selection Popup */}
+        {/* Popup */}
         {showPopup && (
           <div className="fixed inset-0 bg-gray-500 bg-opacity-50 flex justify-center items-center z-50">
-            <div className="bg-white rounded-lg p-6 w-full max-w-md">
+            <div className="bg-white rounded-lg p-6 w-full max-w-md mx-4">
               <div className="text-2xl text-blue-900 font-semibold mb-4">
                 Your Selected Plan: {selectedPlan}
               </div>
@@ -134,7 +148,7 @@ const PricingCart = () => {
                     placeholder="Any Message"
                     className="w-full border border-gray-300 p-3 rounded-md"
                     rows="4"
-                  ></textarea>
+                  />
                 </div>
                 <div className="flex justify-between items-center">
                   <button
@@ -148,7 +162,7 @@ const PricingCart = () => {
                     onClick={() => setShowPopup(false)}
                     className="p-2 text-gray-600 hover:text-gray-900"
                   >
-                    <BiX />
+                    <BiX size={22} />
                   </button>
                 </div>
               </form>

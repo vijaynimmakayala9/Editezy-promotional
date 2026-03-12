@@ -13,30 +13,15 @@ import Vision from "./Vision";
 import ContactUs from "./ContactUs";
 import Footer from "./Footer";
 import { useNavigate } from "react-router-dom";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import image12 from "../images/image12.png";
-import image2 from "../images/image2.png";
-import image6 from "../images/image6.png";
-import image8 from "../images/image8.png";
-import image9 from "../images/image9.png";
-import image10 from "../images/image10.png";
 import DownloadApp from "./DownloadApp";
+import { FaGooglePlay, FaApple } from "react-icons/fa";
 
 const HomePage = () => {
   const navigate = useNavigate();
-  const images = [image12, image2, image6, image8, image9, image10];
 
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 3000,
-  };
+  // 🔁 Replace these URLs with your actual store links
+  const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=com.posternova.posternova";
+  const APP_STORE_URL = "https://apps.apple.com/in/app/editezy/id6753908761"; // update with real link
 
   return (
     <div>
@@ -56,24 +41,67 @@ const HomePage = () => {
             Welcome to <span className="text-purple-700">EDIT EZY</span>
           </h1>
           <p className="text-lg mb-3 ml-4">
-            The easiest way to create, edit, and download your own <span className="font-bold">Posters</span> & <span className="font-bold">Business Cards</span>.
+            The easiest way to create, edit, and download your own{" "}
+            <span className="font-bold">Posters</span> &{" "}
+            <span className="font-bold">Business Cards</span>.
           </p>
           <p className="text-lg mb-3 ml-4">
-            With <span className="font-bold text-purple-700">EDIT EZY</span>, you can now design stunning posters and business cards for any occasion, including birthday, anniversary events, promotional activities, or business purposes.
+            With{" "}
+            <span className="font-bold text-purple-700">EDIT EZY</span>, you
+            can now design stunning posters and business cards for any occasion,
+            including birthday, anniversary events, promotional activities, or
+            business purposes.
           </p>
           <p className="text-lg ml-4">
-            Our easy-to-use editor allows you to customize templates, add your own text, images, and logos, and instantly download high-quality designs ready for printing.
+            Our easy-to-use editor allows you to customize templates, add your
+            own text, images, and logos, and instantly download high-quality
+            designs ready for printing.
           </p>
 
-          {/* Download Button */}
-          <a
-            href="https://apkpure.com/group/in.poster.editezy"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-6 ml-4 px-6 py-3 text-white font-semibold rounded-full shadow-lg bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 transition-colors duration-300"
-          >
-            Download Our APP
-          </a>
+          {/* Store Buttons */}
+          <div className="mt-8 ml-4 flex flex-col sm:flex-row gap-4">
+
+            {/* Google Play Store */}
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-green-500 to-green-700 text-white hover:from-green-600 hover:to-green-800 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform group w-fit"
+            >
+              <FaGooglePlay
+                size={26}
+                className="text-white group-hover:scale-110 transition-transform duration-200"
+              />
+              <div className="flex flex-col leading-tight">
+                <span className="text-[10px] text-green-100 uppercase tracking-widest">
+                  Get it on
+                </span>
+                <span className="text-base font-semibold">Google Play</span>
+              </div>
+            </a>
+
+            {/* Apple App Store */}
+            <a
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-500 to-blue-700 text-white hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 transform group w-fit"
+            >
+              <FaApple
+                size={28}
+                className="text-white group-hover:scale-110 transition-transform duration-200"
+              />
+              <div className="flex flex-col leading-tight">
+                <span className="text-[10px] text-blue-100 uppercase tracking-widest">
+                  Download on the
+                </span>
+                <span className="text-base font-semibold">App Store</span>
+              </div>
+            </a>
+
+          </div>
+
+
         </div>
 
         {/* Right Side Image */}
@@ -87,10 +115,8 @@ const HomePage = () => {
       </section>
 
       {/* Other Sections */}
-      <div className="">
+      <div>
         <hr className="border-t-2 border-gray-300" />
-
-        {/* All Sections */}
         <section id="features"><KeyFeatures /></section>
         <hr className="border-t-2 border-gray-300" />
         <section id="whyus"><WhyUs /></section>
