@@ -40,13 +40,8 @@ const TermsAndConditions = () => {
           />
         </div>
       </div>
-            {/* Thank You Section */}
-            <div className="text-center mt-6 mb-6">
-            <p className="text-lg font-semibold text-purple-800">Thank you for choosing Macbell EduCare – making education smarter.</p>
-          </div>
-
-      {/* Footer Component */}
-      <Footer />
+            
+      
     </div>
   );
 };

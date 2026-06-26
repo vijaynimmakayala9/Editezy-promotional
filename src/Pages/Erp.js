@@ -1,53 +1,64 @@
 import React from 'react';
-import 'animate.css'; // Importing the animate.css library
-import { InView } from 'react-intersection-observer'; // Importing Intersection Observer
+import { InView } from 'react-intersection-observer';
 
-const SchoolERP = () => {
+const PosterFeature = () => {
   return (
-    <div className="py-6 flex flex-col lg:flex-row">
-      {/* Left Section */}
-      <InView
-        triggerOnce={true}  // Trigger the animation only once
-        threshold={0.5}      // Trigger when 50% of the element is in view
-      >
-        {({ inView, ref }) => (
-          <div
-            ref={ref} // Attach the intersection observer to this div
-            className={`w-full lg:w-1/2 p-8 lg:ml-8 mb-8 lg:mb-0 ${inView ? 'animate__animated animate__fadeInLeft' : ''}`}
-          >
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">Create Stunning Posters & Business Cards</h2>
-            <p className="text-lg mb-6">A powerful tool to design, edit, and download posters, business cards, and more with ease.</p>
-            <h3 className="text-2xl font-semibold text-gray-800 mb-4">All-In-One Design Platform</h3>
-            <ul className="space-y-4 text-gray-700 text-lg list-disc pl-6">
-              <li>Easy-to-Use Drag-and-Drop Editor</li>
-              <li>Fully Customizable Templates for Posters and Business Cards</li>
-              <li>Download Your Designs in High-Resolution</li>
-            </ul>
-          </div>
-        )}
-      </InView>
+    <div className="bg-gray-950 py-20">
+      <div className="container mx-auto px-6 flex flex-col lg:flex-row items-center gap-12">
+        {/* Left Section */}
+        <InView triggerOnce={true} threshold={0.5}>
+          {({ inView, ref }) => (
+            <div
+              ref={ref}
+              className={`w-full lg:w-1/2 ${inView ? 'animate__animated animate__fadeInLeft' : 'opacity-0'}`}
+            >
+              <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  Ready-Made Posters for Every Occasion
+                </span>
+              </h2>
+              <p className="text-xl text-gray-300 mb-8 font-semibold">
+                Festival greetings, business promotions, and social media posts—all ready in minutes
+              </p>
+              <div className="space-y-4">
+                {[
+                  "Choose from thousands of professionally designed templates",
+                  "Covers all Indian festivals, national days, and special occasions",
+                  "One-tap customization—add your logo, name, or brand details",
+                  "Share directly to WhatsApp, Instagram, Facebook, and more"
+                ].map((item, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <div className="w-6 h-6 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                    <p className="text-gray-300 text-lg">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </InView>
 
-      {/* Right Section */}
-      <InView
-        triggerOnce={true}  // Trigger the animation only once
-        threshold={0.5}      // Trigger when 50% of the element is in view
-      >
-        {({ inView, ref }) => (
-          <div
-            ref={ref} // Attach the intersection observer to this div
-            className={`w-full lg:w-1/2 p-8 flex justify-center ${inView ? 'animate__animated animate__fadeInRight' : ''}`}
-          >
-            <img
-              src="https://img.freepik.com/premium-vector/full-stack-developer-job-2d-illustration-concept_151150-27976.jpg"  // Using the requested image for design-related context
-              alt="Poster Design"
-              className="w-full sm:w-[300px] md:w-[400px] lg:w-[500px] xl:w-[600px] h-auto object-cover rounded-lg"
-            />
-          </div>
-        )}
-      </InView>
+        {/* Right Section */}
+        <InView triggerOnce={true} threshold={0.5}>
+          {({ inView, ref }) => (
+            <div
+              ref={ref}
+              className={`w-full lg:w-1/2 flex justify-center ${inView ? 'animate__animated animate__fadeInRight' : 'opacity-0'}`}
+            >
+              <img
+                src="https://img.freepik.com/premium-vector/full-stack-developer-job-2d-illustration-concept_151150-27976.jpg"
+                alt="Festival Posters"
+                className="w-full max-w-xl h-auto object-cover rounded-2xl shadow-2xl shadow-purple-500/20"
+              />
+            </div>
+          )}
+        </InView>
+      </div>
     </div>
   );
 };
 
-export default SchoolERP;
-
+export default PosterFeature;

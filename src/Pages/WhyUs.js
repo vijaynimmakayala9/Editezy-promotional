@@ -1,73 +1,81 @@
 import React from "react";
-import { CogIcon, UserCircleIcon, SupportIcon, LockClosedIcon, UsersIcon, DesktopComputerIcon } from "@heroicons/react/outline"; // Heroicons
-import { InView } from 'react-intersection-observer'; // Intersection Observer for animations
+import { InView } from 'react-intersection-observer';
+import { CheckCircleIcon } from "@heroicons/react/solid";
 
 const WhyUs = () => {
   const features = [
     {
-      icon: <CogIcon className="w-8 h-8 text-purple-700" />,
-      title: "Fully Customizable",
-      description: "Create custom designs for posters and business cards with complete flexibility to suit your needs.",
-      bgColor: "bg-purple-500",
+      title: "Thousands of Templates",
+      gradient: "from-purple-500 to-pink-500"
     },
     {
-      icon: <UserCircleIcon className="w-8 h-8 text-blue-700" />,
-      title: "Easy to Use",
-      description: "No technical skills required! Start designing with our intuitive drag-and-drop interface.",
-      bgColor: "bg-blue-500",
+      title: "Ready-Made Festival Posters",
+      gradient: "from-blue-500 to-cyan-500"
     },
     {
-      icon: <SupportIcon className="w-8 h-8 text-green-700" />,
-      title: "24/7 Support",
-      description: "Need help? Our support team is available round-the-clock to assist with any issues you may face.",
-      bgColor: "bg-green-500",
+      title: "AI-Powered Editing Tools",
+      gradient: "from-emerald-500 to-teal-500"
     },
     {
-      icon: <LockClosedIcon className="w-8 h-8 text-red-700" />,
-      title: "Data Security",
-      description: "We ensure that your designs and personal data are stored securely with the highest levels of encryption.",
-      bgColor: "bg-red-500",
+      title: "Easy Business Promotion",
+      gradient: "from-orange-500 to-red-500"
     },
     {
-      icon: <UsersIcon className="w-8 h-8 text-yellow-700" />,
-      title: "Collaborative Features",
-      description: "Share your designs easily with colleagues or clients for feedback, and collaborate on the go.",
-      bgColor: "bg-yellow-500",
+      title: "Birthday & Anniversary Reminders",
+      gradient: "from-indigo-500 to-purple-500"
     },
     {
-      icon: <DesktopComputerIcon className="w-8 h-8 text-teal-700" />,
-      title: "Multi-Platform Access",
-      description: "Access and create your designs from any device, whether it's a desktop, tablet, or mobile.",
-      bgColor: "bg-teal-500",
+      title: "Professional Logo Maker",
+      gradient: "from-pink-500 to-rose-500"
     },
+    {
+      title: "Daily Online Panchang",
+      gradient: "from-yellow-500 to-orange-500"
+    },
+    {
+      title: "Business Spotlight Visibility",
+      gradient: "from-green-500 to-emerald-500"
+    },
+    {
+      title: "Affordable ₹499/Year Plan",
+      gradient: "from-violet-500 to-purple-500"
+    },
+    {
+      title: "Earn ₹200 Per Referral",
+      gradient: "from-teal-500 to-green-500"
+    }
   ];
 
   return (
-    <div className="py-8">
-      <div className="container mx-auto px-4 text-center">
-        <h2 className="text-3xl font-semibold text-gray-800 mb-4">Why Choose EDIT EZY?</h2>
-        <p className="text-base text-gray-600 mb-8">
-          EDIT EZY makes it easy to create professional-quality posters and business cards. With user-friendly tools and customizable templates, anyone can create stunning designs effortlessly.
+    <div className="bg-gray-900 py-20">
+      <div className="container mx-auto px-6 text-center">
+        <h2 className="text-4xl sm:text-5xl font-bold mb-6">
+          <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+            Why Choose Edit Ezy?
+          </span>
+        </h2>
+        <p className="text-lg text-gray-400 mb-4 max-w-3xl mx-auto">
+          Join thousands of satisfied users who create stunning posters every day
+        </p>
+        <p className="text-xl sm:text-2xl font-bold mb-12">
+          <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+            Edit Ezy — Design Less. Share More. Grow Faster.
+          </span>
         </p>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-6 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-5 gap-6 max-w-7xl mx-auto">
           {features.map((feature, index) => (
-            <InView
-              key={index}
-              triggerOnce={true}
-              threshold={0.5}
-            >
+            <InView key={index} triggerOnce={true} threshold={0.5}>
               {({ inView, ref }) => (
                 <div
                   ref={ref}
-                  className={`rounded-lg p-6 flex flex-col items-center text-center transform transition-transform hover:-translate-y-2 shadow-lg ${feature.bgColor} ${inView ? 'animate__animated animate__fadeIn' : ''}`}
-                  style={{ minHeight: "220px", maxWidth: "400px", transition: "all 0.3s ease" }} // Adjusted width for small screens
+                  className={`bg-gray-800 rounded-xl p-6 flex items-center gap-4 border border-gray-700 hover:border-gray-600 transition-all duration-300 transform hover:-translate-y-1 hover:shadow-xl ${
+                    inView ? 'animate__animated animate__fadeIn' : 'opacity-0'
+                  }`}
+                  style={{ animationDelay: `${index * 100}ms` }}
                 >
-                  <div className="flex items-center justify-center w-16 h-16 rounded-full bg-white mb-4 shadow-md">
-                    {feature.icon}
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
-                  <p className="text-white mt-2 text-sm">{feature.description}</p>
+                  <CheckCircleIcon className={`w-8 h-8 flex-shrink-0 bg-gradient-to-br ${feature.gradient} rounded-full p-1`} />
+                  <p className="text-gray-200 font-semibold text-left text-sm sm:text-base">{feature.title}</p>
                 </div>
               )}
             </InView>

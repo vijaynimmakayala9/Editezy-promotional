@@ -4,7 +4,6 @@ import HomePage from "./Pages/Homepage";
 import PricingCart from "./Pages/Pricing";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import TermCondition from "./Pages/TermCondition";
-import DemoTable from "./Pages/DemoTable";
 
 function App() {
   return (
@@ -16,7 +15,6 @@ function App() {
         <Route path="/price" element={<PricingCart />} />
         <Route path="/terms-and-conditions" element={<TermCondition />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/demo-list" element={<DemoTable />} />
       </Routes>
     </Router>
   );
