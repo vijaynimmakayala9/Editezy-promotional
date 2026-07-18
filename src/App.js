@@ -4,6 +4,7 @@ import HomePage from "./Pages/Homepage";
 import PricingCart from "./Pages/Pricing";
 import PrivacyPolicy from "./Pages/PrivacyPolicy";
 import TermCondition from "./Pages/TermCondition";
+import MenuPage from "./Menu/MenuPage";
 
 function App() {
   return (
@@ -11,6 +12,7 @@ function App() {
       {/* Google Translate Widget at the Top */}
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/menu" element={<MenuPage/>}/>
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/price" element={<PricingCart />} />
         <Route path="/terms-and-conditions" element={<TermCondition />} />
