@@ -25,6 +25,7 @@ import {
     FaExclamationTriangle,
 } from "react-icons/fa";
 import { FaXTwitter, FaTiktok, FaThreads } from "react-icons/fa6";
+import { useParams } from "react-router-dom";
 
 /**
  * RestaurantMenu.jsx — Ultra Premium Edition (Live API)
@@ -369,7 +370,8 @@ function ErrorScreen({ theme, message, onRetry }) {
 // ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
-export default function MenuPage({ data, companyName = "PMSww" }) {
+export default function MenuPage({ data }) {
+    const { companyName } = useParams();
     const [restaurant, setRestaurant] = useState(data && data.length ? data[0] : null);
     const [fetchError, setFetchError] = useState(null);
     const [fetchAttempt, setFetchAttempt] = useState(0);
