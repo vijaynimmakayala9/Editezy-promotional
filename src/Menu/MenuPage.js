@@ -26,6 +26,7 @@ import {
 } from "react-icons/fa";
 import { FaXTwitter, FaTiktok, FaThreads } from "react-icons/fa6";
 import { useParams } from "react-router-dom";
+import { Helmet } from "react-helmet";
 
 /**
  * RestaurantMenu.jsx — Royal Damask Edition
@@ -450,6 +451,61 @@ export default function MenuPage({ data }) {
 
     return (
         <>
+            <Helmet>
+                <title>{restaurant.companyName} | Digital Menu</title>
+
+                <meta
+                    name="description"
+                    content={
+                        restaurant.cuisine ||
+                        `Explore the delicious menu of ${restaurant.companyName}. Browse our latest dishes, prices, and contact details.`
+                    }
+                />
+
+                <meta
+                    name="keywords"
+                    content={`${restaurant.companyName}, Restaurant Menu, Food Menu, Digital Menu, Online Menu, ${restaurant.companyName} Menu`}
+                />
+
+                <meta name="author" content={restaurant.companyName} />
+                <meta name="robots" content="index, follow" />
+
+                {/* Open Graph */}
+                <meta property="og:type" content="website" />
+                <meta property="og:title" content={`${restaurant.companyName} | Digital Menu`} />
+                <meta
+                    property="og:description"
+                    content={
+                        restaurant.cuisine ||
+                        `Browse the digital menu of ${restaurant.companyName}.`
+                    }
+                />
+                <meta property="og:image" content={restaurant.image} />
+                <meta property="og:site_name" content={restaurant.companyName} />
+
+                {/* Twitter */}
+                <meta name="twitter:card" content="summary_large_image" />
+                <meta
+                    name="twitter:title"
+                    content={`${restaurant.companyName} | Digital Menu`}
+                />
+                <meta
+                    name="twitter:description"
+                    content={
+                        restaurant.cuisine ||
+                        `Browse the digital menu of ${restaurant.companyName}.`
+                    }
+                />
+                <meta name="twitter:image" content={restaurant.image} />
+
+                {/* Theme */}
+                <meta name="theme-color" content="#2D0A0A" />
+
+                {/* Canonical */}
+                <link rel="canonical" href={window.location.href} />
+            </Helmet>
+
+            
             <AnimatePresence>
                 {isLoading && (
                     <LoadingScreen restaurantName={restaurant.companyName} />
@@ -619,7 +675,7 @@ export default function MenuPage({ data }) {
                                                 e.currentTarget.style.boxShadow = "";
                                             }}
                                         >
-                                            <Icon className="text-sm sm:text-base" />                                            
+                                            <Icon className="text-sm sm:text-base" />
                                         </a>
                                     ))}
                                 </div>
