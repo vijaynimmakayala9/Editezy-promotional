@@ -28,20 +28,9 @@ import { FaXTwitter, FaTiktok, FaThreads } from "react-icons/fa6";
 import { useParams } from "react-router-dom";
 
 /**
- * RestaurantMenu.jsx — Ultra Premium Edition (Live API)
- *
- * Same UI/UX as before. Data now comes from the live API endpoint:
- *   GET https://api.editezy.com/api/users/products/by-company-name/:companyName
- *
- * The `companyName` prop (the qrToken / company slug, e.g. "PMSww") drives
- * the fetch. A `data` prop can still be passed directly to bypass the
- * network call entirely (useful for previews/tests) — if `data` is
- * provided, no fetch happens.
- *
- * The raw API payload (company + products) is normalized into the exact
- * shape the rest of the component already expects (companyName, image,
- * mobile, email, social{}, products[]), so none of the rendering logic
- * below had to change.
+ * RestaurantMenu.jsx — Royal Damask Edition
+ * 
+ * Deep crimson and maroon gradient with antique-gold damask pattern aesthetic
  */
 
 // ---------------------------------------------------------------------------
@@ -50,8 +39,7 @@ import { useParams } from "react-router-dom";
 const API_BASE_URL = "https://api.editezy.com/api/users/products/by-company-name";
 
 // ---------------------------------------------------------------------------
-// Social platform metadata — icon + label + brand color per known key.
-// Anything not listed here still works via the fallback in getSocialMeta().
+// Social platform metadata
 // ---------------------------------------------------------------------------
 const SOCIAL_META = {
     whatsapp: { Icon: FaWhatsapp, label: "WhatsApp", color: "#25D366" },
@@ -72,7 +60,6 @@ const SOCIAL_META = {
     googlemaps: { Icon: FaMapMarkerAlt, label: "Directions", color: "#34A853" },
 };
 
-// Preferred display order; anything present but not listed is appended after.
 const SOCIAL_ORDER = [
     "whatsapp",
     "instagram",
@@ -98,14 +85,8 @@ const getSocialMeta = (key) =>
 // ---------------------------------------------------------------------------
 // API → component data normalization
 // ---------------------------------------------------------------------------
-
-// "LinkedIn" -> "linkedin", "Google Maps" -> "googlemaps", etc.
 const socialTitleToKey = (title = "") => title.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-/**
- * Converts the raw `/by-company-name/:companyName` API payload into the
- * exact restaurant shape this component's UI was built around.
- */
 const normalizeApiResponse = (apiResponse) => {
     const company = apiResponse?.company || {};
     const products = Array.isArray(apiResponse?.products) ? apiResponse.products : [];
@@ -136,114 +117,35 @@ const normalizeApiResponse = (apiResponse) => {
 };
 
 // ---------------------------------------------------------------------------
-// Theme palette — premium dark palettes, each with a full aurora gradient
+// Damask Pattern Theme - Deep Crimson & Antique Gold
 // ---------------------------------------------------------------------------
-const THEMES = [
-    {
-        id: "emerald",
-        label: "Emerald",
-        swatch: "#34D399",
-        stops: ["#022C22", "#064E3B", "#065F46"],
-        bg: "from-[#022C22] via-[#064E3B] to-[#065F46]",
-        accent: "#34D399",
-        accent2: "#6EE7B7",
-        accentSoft: "rgba(52,211,153,0.32)",
-        text: "text-emerald-300",
-        border: "border-emerald-300/25",
-    },
-    {
-        id: "midnight",
-        label: "Midnight Luxury",
-        swatch: "#F59E0B",
-        stops: ["#030712", "#111827", "#1F2937"],
-        bg: "from-[#030712] via-[#111827] to-[#1F2937]",
-        accent: "#F59E0B",
-        accent2: "#FCD34D",
-        accentSoft: "rgba(245,158,11,0.32)",
-        text: "text-amber-400",
-        border: "border-amber-400/25",
-    },
-    {
-        id: "royal",
-        label: "Royal Gold",
-        swatch: "#FFD166",
-        stops: ["#0F172A", "#1E293B", "#334155"],
-        bg: "from-[#0F172A] via-[#1E293B] to-[#334155]",
-        accent: "#FFD166",
-        accent2: "#FFF3C4",
-        accentSoft: "rgba(255,209,102,0.32)",
-        text: "text-yellow-200",
-        border: "border-yellow-200/25",
-    },
-    {
-        id: "crimson",
-        label: "Crimson",
-        swatch: "#F87171",
-        stops: ["#1F0A0A", "#450A0A", "#7F1D1D"],
-        bg: "from-[#1F0A0A] via-[#450A0A] to-[#7F1D1D]",
-        accent: "#F87171",
-        accent2: "#FCA5A5",
-        accentSoft: "rgba(248,113,113,0.32)",
-        text: "text-red-300",
-        border: "border-red-300/25",
-    },
-    {
-        id: "ocean",
-        label: "Ocean",
-        swatch: "#22D3EE",
-        stops: ["#082F49", "#0C4A6E", "#0369A1"],
-        bg: "from-[#082F49] via-[#0C4A6E] to-[#0369A1]",
-        accent: "#22D3EE",
-        accent2: "#67E8F9",
-        accentSoft: "rgba(34,211,238,0.32)",
-        text: "text-cyan-300",
-        border: "border-cyan-300/25",
-    },
-    {
-        id: "gold",
-        label: "Gold Luxury",
-        swatch: "#FBBF24",
-        stops: ["#1C1917", "#44403C", "#78350F"],
-        bg: "from-[#1C1917] via-[#44403C] to-[#78350F]",
-        accent: "#FBBF24",
-        accent2: "#FDE68A",
-        accentSoft: "rgba(251,191,36,0.32)",
-        text: "text-amber-300",
-        border: "border-amber-300/25",
-    },
-    {
-        id: "black",
-        label: "Pure Black",
-        swatch: "#E4E4E7",
-        stops: ["#000000", "#18181B", "#27272A"],
-        bg: "from-black via-zinc-900 to-zinc-800",
-        accent: "#E4E4E7",
-        accent2: "#FFFFFF",
-        accentSoft: "rgba(228,228,231,0.25)",
-        text: "text-zinc-200",
-        border: "border-zinc-300/20",
-    },
-];
+const THEME = {
+    id: "royal-damask",
+    label: "Royal Damask",
+    swatch: "#D4AF37",
+    stops: ["#1A0505", "#2D0A0A", "#4A1212"],
+    bg: "from-[#1A0505] via-[#2D0A0A] to-[#4A1212]",
+    accent: "#D4AF37",
+    accent2: "#F4D03F",
+    accentSoft: "rgba(212,175,55,0.32)",
+    text: "text-amber-400",
+    border: "border-amber-400/25",
+    // Damask pattern SVG as a repeating background
+    damaskPattern: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cdefs%3E%3Cpattern id='damask' width='200' height='200' patternUnits='userSpaceOnUse'%3E%3Crect width='200' height='200' fill='none'/%3E%3Cg stroke='%23D4AF37' stroke-width='0.8' fill='none' opacity='0.12'%3E%3Ccircle cx='100' cy='100' r='30'/%3E%3Ccircle cx='100' cy='100' r='45'/%3E%3Ccircle cx='100' cy='100' r='60'/%3E%3Cpath d='M100 40 L100 160 M40 100 L160 100'/%3E%3Cpath d='M58 58 L142 142 M58 142 L142 58'/%3E%3Cpath d='M70 45 L130 155 M45 70 L155 130 M70 155 L130 45 M45 130 L155 70'/%3E%3Ccircle cx='100' cy='40' r='6'/%3E%3Ccircle cx='100' cy='160' r='6'/%3E%3Ccircle cx='40' cy='100' r='6'/%3E%3Ccircle cx='160' cy='100' r='6'/%3E%3Ccircle cx='58' cy='58' r='5'/%3E%3Ccircle cx='142' cy='142' r='5'/%3E%3Ccircle cx='58' cy='142' r='5'/%3E%3Ccircle cx='142' cy='58' r='5'/%3E%3Ccircle cx='78' cy='78' r='3'/%3E%3Ccircle cx='122' cy='122' r='3'/%3E%3Ccircle cx='78' cy='122' r='3'/%3E%3Ccircle cx='122' cy='78' r='3'/%3E%3Ccircle cx='100' cy='78' r='4'/%3E%3Ccircle cx='100' cy='122' r='4'/%3E%3Ccircle cx='78' cy='100' r='4'/%3E%3Ccircle cx='122' cy='100' r='4'/%3E%3C/g%3E%3C/pattern%3E%3C/defs%3E%3Crect width='100%25' height='100%25' fill='url(%23damask)'/%3E%3C/svg%3E")`,
+};
 
 const STORAGE_KEY = "premium-menu-theme";
-
-// Minimum time (ms) the loading screen stays visible, so it doesn't just
-// flash on fast connections. Actual hide time is max(minDuration, imageLoad).
 const MIN_LOADING_DURATION = 1100;
 
-// ---------------------------------------------------------------------------
-// Small deterministic helper — derive a presentational description from
-// a name without altering the incoming data shape.
-// ---------------------------------------------------------------------------
 const deriveDescription = (item) =>
     item.description ??
     `A signature ${item.category.toLowerCase()} preparation, crafted with hand-picked ingredients and finished tableside.`;
 
 // ---------------------------------------------------------------------------
-// Loading screen — themed splash shown while the hero image preloads.
-// Pure presentational, no business logic; fades out via parent AnimatePresence.
+// Loading Screen
 // ---------------------------------------------------------------------------
-function LoadingScreen({ theme, restaurantName }) {
+function LoadingScreen({ restaurantName }) {
+    const theme = THEME;
     return (
         <motion.div
             key="loading-screen"
@@ -252,17 +154,23 @@ function LoadingScreen({ theme, restaurantName }) {
             transition={{ duration: 0.6, ease: "easeInOut" }}
             className={`fixed inset-0 z-[100] flex items-center justify-center bg-gradient-to-br ${theme.bg} overflow-hidden`}
         >
-            {/* Ambient glow blobs matching the main atmosphere */}
+            {/* Damask pattern overlay */}
+            <div
+                className="absolute inset-0 opacity-20"
+                style={{ backgroundImage: theme.damaskPattern }}
+            />
+
+            {/* Ambient glow blobs */}
             <div className="pointer-events-none absolute inset-0">
                 <motion.div
                     className="absolute -top-32 -left-32 w-96 h-96 rounded-full blur-[100px]"
-                    style={{ backgroundColor: theme.accent, opacity: 0.25 }}
+                    style={{ backgroundColor: theme.accent, opacity: 0.15 }}
                     animate={{ scale: [1, 1.15, 1] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 />
                 <motion.div
                     className="absolute -bottom-32 -right-32 w-96 h-96 rounded-full blur-[100px]"
-                    style={{ backgroundColor: theme.accent2, opacity: 0.18 }}
+                    style={{ backgroundColor: theme.accent2, opacity: 0.10 }}
                     animate={{ scale: [1, 1.1, 1] }}
                     transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
                 />
@@ -305,7 +213,7 @@ function LoadingScreen({ theme, restaurantName }) {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.5, delay: 0.3 }}
-                        className="mt-1.5 text-xs sm:text-sm tracking-[0.25em] uppercase text-white/45"
+                        className="mt-1.5 text-xs sm:text-sm tracking-[0.25em] uppercase text-amber-400/45"
                     >
                         Preparing the menu
                     </motion.p>
@@ -334,21 +242,26 @@ function LoadingScreen({ theme, restaurantName }) {
 }
 
 // ---------------------------------------------------------------------------
-// Error screen — shown if the API request fails and no fallback data exists
+// Error Screen
 // ---------------------------------------------------------------------------
-function ErrorScreen({ theme, message, onRetry }) {
+function ErrorScreen({ message, onRetry }) {
+    const theme = THEME;
     return (
         <div
             className={`min-h-screen w-full flex items-center justify-center bg-gradient-to-br ${theme.bg} text-white px-6`}
         >
-            <div className="max-w-sm w-full text-center rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-2xl p-8">
+            <div
+                className="absolute inset-0 opacity-10"
+                style={{ backgroundImage: theme.damaskPattern }}
+            />
+            <div className="max-w-sm w-full text-center rounded-3xl border border-amber-400/20 bg-white/[0.05] backdrop-blur-2xl p-8 relative z-10">
                 <div
                     className="mx-auto mb-4 w-14 h-14 rounded-full flex items-center justify-center"
                     style={{ background: `${theme.accent}22`, color: theme.accent }}
                 >
                     <FaExclamationTriangle size={22} />
                 </div>
-                <h2 className="text-lg font-serif font-semibold mb-2">
+                <h2 className="text-lg font-serif font-semibold mb-2 text-amber-400">
                     Couldn't load the menu
                 </h2>
                 <p className="text-sm text-white/50 mb-6">{message}</p>
@@ -357,7 +270,7 @@ function ErrorScreen({ theme, message, onRetry }) {
                     className="px-5 py-2.5 rounded-full text-sm font-medium"
                     style={{
                         background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`,
-                        color: "#0B0B0F",
+                        color: "#1A0505",
                     }}
                 >
                     Try Again
@@ -371,21 +284,19 @@ function ErrorScreen({ theme, message, onRetry }) {
 // Component
 // ---------------------------------------------------------------------------
 export default function MenuPage({ data }) {
+    const theme = THEME;
     const { companyName } = useParams();
     const [restaurant, setRestaurant] = useState(data && data.length ? data[0] : null);
     const [fetchError, setFetchError] = useState(null);
     const [fetchAttempt, setFetchAttempt] = useState(0);
 
-    const [theme, setTheme] = useState(THEMES[0]);
-    const [paletteOpen, setPaletteOpen] = useState(false);
     const [search, setSearch] = useState("");
     const [activeCategory, setActiveCategory] = useState("All");
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
-    const paletteRef = useRef(null);
 
     // -------------------------------------------------------------------
-    // Fetch live data from the API, unless `data` was passed in directly.
+    // Fetch live data from the API
     // -------------------------------------------------------------------
     useEffect(() => {
         if (data && data.length) {
@@ -422,37 +333,11 @@ export default function MenuPage({ data }) {
         return () => {
             cancelled = true;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data, companyName, fetchAttempt]);
 
-    // Load saved theme on mount
+    // Loading screen: hide once the hero image has preloaded
     useEffect(() => {
-        try {
-            const savedId = window.localStorage.getItem(STORAGE_KEY);
-            if (savedId) {
-                const found = THEMES.find((t) => t.id === savedId);
-                if (found) setTheme(found);
-            }
-        } catch (e) {
-            // localStorage unavailable — silently fall back to default theme
-        }
-    }, []);
-
-    // Persist theme on change
-    useEffect(() => {
-        try {
-            window.localStorage.setItem(STORAGE_KEY, theme.id);
-        } catch (e) {
-            // ignore write errors (private browsing, etc.)
-        }
-    }, [theme]);
-
-    // Loading screen: hide once the hero image has preloaded AND the
-    // minimum "brand moment" duration has elapsed, whichever is later.
-    // Waits for the API response (restaurant/fetchError) before it even
-    // starts trying to preload an image.
-    useEffect(() => {
-        if (!restaurant && !fetchError) return; // still waiting on the API
+        if (!restaurant && !fetchError) return;
         if (fetchError) {
             setIsLoading(false);
             return;
@@ -475,7 +360,6 @@ export default function MenuPage({ data }) {
             preloadImg.src = restaurant.image;
             preloadImg.onload = finishLoading;
             preloadImg.onerror = finishLoading;
-            // Safety net in case neither event fires for some reason
             const fallback = setTimeout(finishLoading, 4000);
             return () => {
                 isMounted = false;
@@ -488,10 +372,9 @@ export default function MenuPage({ data }) {
         return () => {
             isMounted = false;
         };
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [restaurant, fetchError]);
 
-    // Lock background scroll while the loading screen is visible
+    // Lock background scroll while loading
     useEffect(() => {
         if (isLoading) {
             const prevOverflow = document.body.style.overflow;
@@ -502,22 +385,11 @@ export default function MenuPage({ data }) {
         }
     }, [isLoading]);
 
-    // Scroll listener for "scroll to top" button
+    // Scroll listener
     useEffect(() => {
         const onScroll = () => setShowScrollTop(window.scrollY > 400);
         window.addEventListener("scroll", onScroll);
         return () => window.removeEventListener("scroll", onScroll);
-    }, []);
-
-    // Close palette when clicking outside
-    useEffect(() => {
-        const onClick = (e) => {
-            if (paletteRef.current && !paletteRef.current.contains(e.target)) {
-                setPaletteOpen(false);
-            }
-        };
-        document.addEventListener("mousedown", onClick);
-        return () => document.removeEventListener("mousedown", onClick);
     }, []);
 
     const categories = useMemo(() => {
@@ -538,9 +410,6 @@ export default function MenuPage({ data }) {
         });
     }, [restaurant, activeCategory, search]);
 
-    // Data-driven social links: renders whatever platforms are present in
-    // restaurant.social, in a sensible preferred order, with any unknown
-    // key still rendering (generic globe icon) instead of being dropped.
     const socialLinks = useMemo(() => {
         const entries = Object.entries(restaurant?.social || {}).filter(
             ([, url]) => !!url
@@ -565,30 +434,25 @@ export default function MenuPage({ data }) {
     }, []);
 
     // -------------------------------------------------------------------
-    // Error state — API failed and there's no data to show
+    // Error state
     // -------------------------------------------------------------------
     if (fetchError && !restaurant) {
-        return <ErrorScreen theme={theme} message={fetchError} onRetry={retry} />;
+        return <ErrorScreen message={fetchError} onRetry={retry} />;
     }
 
-    // Still waiting on the very first API response — reuse the same
-    // premium loading screen with a neutral title.
     if (!restaurant) {
         return (
             <div className={`min-h-screen w-full bg-gradient-to-br ${theme.bg}`}>
-                <LoadingScreen theme={theme} restaurantName="Loading Menu" />
+                <LoadingScreen restaurantName="Loading Menu" />
             </div>
         );
     }
-
-    const primaryWhatsapp =
-        restaurant.social?.whatsapp || restaurant.social?.Whatsapp;
 
     return (
         <>
             <AnimatePresence>
                 {isLoading && (
-                    <LoadingScreen theme={theme} restaurantName={restaurant.companyName} />
+                    <LoadingScreen restaurantName={restaurant.companyName} />
                 )}
             </AnimatePresence>
 
@@ -596,35 +460,38 @@ export default function MenuPage({ data }) {
                 className={`relative min-h-screen w-full bg-gradient-to-br ${theme.bg} transition-colors duration-[1200ms] ease-in-out font-sans text-white overflow-x-hidden`}
             >
                 {/* ============================================================= */}
-                {/* Layered atmosphere: aurora blobs + mesh glow + noise texture   */}
+                {/* Layered atmosphere: damask pattern + aurora blobs             */}
                 {/* ============================================================= */}
                 <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+                    {/* Damask pattern overlay */}
+                    <div
+                        className="absolute inset-0 opacity-[0.08]"
+                        style={{ backgroundImage: theme.damaskPattern }}
+                    />
+
                     <motion.div
                         className="absolute -top-40 -left-40 w-[32rem] h-[32rem] rounded-full blur-[110px]"
-                        style={{ backgroundColor: theme.accent, opacity: 0.22 }}
+                        style={{ backgroundColor: theme.accent, opacity: 0.12 }}
                         animate={{ x: [0, 40, -20, 0], y: [0, 30, -10, 0] }}
                         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
                     />
                     <motion.div
                         className="absolute top-1/3 -right-40 w-[28rem] h-[28rem] rounded-full blur-[110px]"
-                        style={{ backgroundColor: theme.accent2, opacity: 0.16 }}
+                        style={{ backgroundColor: theme.accent2, opacity: 0.08 }}
                         animate={{ x: [0, -30, 20, 0], y: [0, -20, 30, 0] }}
                         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
                     />
                     <motion.div
                         className="absolute bottom-0 left-1/4 w-[26rem] h-[26rem] rounded-full blur-[110px]"
-                        style={{ backgroundColor: theme.accent, opacity: 0.14 }}
+                        style={{ backgroundColor: "#8B0000", opacity: 0.10 }}
                         animate={{ x: [0, 25, -25, 0], y: [0, -15, 15, 0] }}
                         transition={{ duration: 30, repeat: Infinity, ease: "easeInOut" }}
                     />
-                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.55)_100%)]" />
-                    <div
-                        className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
-                        style={{
-                            backgroundImage:
-                                "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-                        }}
-                    />
+                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(0,0,0,0.65)_100%)]" />
+
+                    {/* Subtle vignette */}
+                    <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,rgba(26,5,5,0.7)_100%)]" />
+
                     <div className={`absolute bottom-0 left-0 w-full h-72 ${theme.bg} z-[1]`} />
                 </div>
 
@@ -640,18 +507,26 @@ export default function MenuPage({ data }) {
                             initial={{ scale: 1.15, opacity: 0 }}
                             animate={{ scale: 1, opacity: 1 }}
                             transition={{ duration: 1.4, ease: "easeOut" }}
+                            onError={(e) => {
+                                e.target.onerror = null;
+                                e.target.src =
+                                    `https://placehold.co/1200x800/2D0A0A/D4AF37?text=${restaurant.companyName}`;
+                            }}
                         />
-                        {/* Base top-to-bottom darkening */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/65 to-black/25" />
-                        {/* Extra deep shade concentrated at the very bottom, where the
-                glass card overlaps the image, so text/edges stay legible */}
-                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black via-black/70 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-black/40" />
+                        {/* Darkening overlays */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#1A0505] via-[#1A0505]/65 to-[#1A0505]/25" />
+                        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#1A0505] via-[#1A0505]/70 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[#1A0505]/40" />
                         <div
-                            className="absolute inset-0 opacity-40"
+                            className="absolute inset-0 opacity-30"
                             style={{
                                 background: `radial-gradient(ellipse at 50% 100%, ${theme.accentSoft}, transparent 70%)`,
                             }}
+                        />
+                        {/* Damask overlay on hero */}
+                        <div
+                            className="absolute inset-0 opacity-[0.06]"
+                            style={{ backgroundImage: theme.damaskPattern }}
                         />
                     </div>
 
@@ -660,7 +535,7 @@ export default function MenuPage({ data }) {
                             initial={{ opacity: 0, y: 40 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.7, ease: "easeOut", delay: 0.2 }}
-                            className={`rounded-[1.5rem] sm:rounded-[2rem] border ${theme.border} bg-white/[0.06] backdrop-blur-2xl shadow-2xl p-5 sm:p-8 lg:p-10`}
+                            className={`rounded-[1.5rem] sm:rounded-[2rem] border ${theme.border} bg-[#1A0505]/40 backdrop-blur-2xl shadow-2xl p-5 sm:p-8 lg:p-10`}
                             style={{ boxShadow: `0 30px 90px -30px ${theme.accentSoft}` }}
                         >
                             <div className="flex flex-col sm:flex-row sm:items-end gap-5 sm:gap-6">
@@ -671,19 +546,23 @@ export default function MenuPage({ data }) {
                                     >
                                         <img
                                             src={restaurant.image}
-                                            alt=""
+                                            alt={restaurant.companyName}
                                             className="w-full h-full object-cover"
+                                            onError={(e) => {
+                                                e.target.onerror = null;
+                                                e.target.src = `https://placehold.co/600x600/2D0A0A/D4AF37?text=${restaurant.companyName}`;
+                                            }}
                                         />
                                     </div>
-                                    <div className="hidden sm:block h-16 w-px bg-white/10" />
+                                    <div className="hidden sm:block h-16 w-px bg-amber-400/10" />
                                 </div>
 
                                 <div className="flex-1 min-w-0">
-                                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-semibold tracking-tight leading-tight break-words">
+                                    <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-semibold tracking-tight leading-tight break-words text-amber-100">
                                         {restaurant.companyName}
                                     </h1>
                                     {restaurant.cuisine && (
-                                        <p className="mt-1 text-sm text-white/50 line-clamp-2">
+                                        <p className="mt-1 text-sm text-amber-300/50 line-clamp-2">
                                             {restaurant.cuisine}
                                         </p>
                                     )}
@@ -695,28 +574,26 @@ export default function MenuPage({ data }) {
                                 {restaurant.mobile && (
                                     <a
                                         href={`tel:${restaurant.mobile}`}
-                                        className="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/10 hover:bg-white/10 transition-colors"
+                                        className="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-amber-400/5 border border-amber-400/10 hover:bg-amber-400/10 transition-colors text-amber-200"
                                     >
-                                        <FaPhone className={theme.text} /> {restaurant.mobile}
+                                        <FaPhone className="text-amber-400" /> {restaurant.mobile}
                                     </a>
                                 )}
                                 {restaurant.email && (
                                     <a
                                         href={`mailto:${restaurant.email}`}
-                                        className="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-white/5 border border-white/10 hover:bg-white/10 transition-colors max-w-full truncate"
+                                        className="flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-amber-400/5 border border-amber-400/10 hover:bg-amber-400/10 transition-colors max-w-full truncate text-amber-200"
                                     >
-                                        <FaEnvelope className={theme.text} />
+                                        <FaEnvelope className="text-amber-400" />
                                         <span className="truncate">{restaurant.email}</span>
                                     </a>
                                 )}
                             </div>
 
-                            {/* Social row — handles any number/kind of platforms present
-                    in `restaurant.social`, rendered as compact glass icon
-                    buttons so 2 links or 20 links both look intentional. */}
+                            {/* Social row */}
                             {socialLinks.length > 0 && (
-                                <div className="mt-4 pt-4 border-t border-white/10 flex flex-wrap items-center gap-2 sm:gap-2.5">
-                                    <span className="text-[11px] font-semibold tracking-wider uppercase text-white/40 mr-1">
+                                <div className="mt-4 pt-4 border-t border-amber-400/10 flex flex-wrap items-center gap-2 sm:gap-2.5">
+                                    <span className="text-[11px] font-semibold tracking-wider uppercase text-amber-400/40 mr-1">
                                         Connect with us:
                                     </span>
                                     {socialLinks.map(({ key, url, Icon, label, color }) => (
@@ -727,7 +604,7 @@ export default function MenuPage({ data }) {
                                             rel="noreferrer"
                                             title={label}
                                             aria-label={label}
-                                            className="group/social relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border border-white/10 bg-white/5 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-transparent"
+                                            className="group/social relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center border border-amber-400/10 bg-[#D4AF37]/80 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:border-transparent"
                                             style={{ color: color || theme.accent }}
                                             onMouseEnter={(e) => {
                                                 if (color) {
@@ -742,7 +619,7 @@ export default function MenuPage({ data }) {
                                                 e.currentTarget.style.boxShadow = "";
                                             }}
                                         >
-                                            <Icon className="text-sm sm:text-base" />
+                                            <Icon className="text-sm sm:text-base" />                                            
                                         </a>
                                     ))}
                                 </div>
@@ -771,7 +648,7 @@ export default function MenuPage({ data }) {
                             <span
                                 className="bg-clip-text text-transparent"
                                 style={{
-                                    backgroundImage: `linear-gradient(90deg, #fff, ${theme.accent2})`,
+                                    backgroundImage: `linear-gradient(90deg, #F4D03F, ${theme.accent2})`,
                                 }}
                             >
                                 The Menu
@@ -789,7 +666,7 @@ export default function MenuPage({ data }) {
                 </div>
 
                 {/* ============================================================= */}
-                {/* Category tabs — sliding indicator                              */}
+                {/* Category tabs                                                  */}
                 {/* ============================================================= */}
                 <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pb-8">
                     <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 -mx-1 px-1">
@@ -799,7 +676,7 @@ export default function MenuPage({ data }) {
                                 <button
                                     key={cat}
                                     onClick={() => setActiveCategory(cat)}
-                                    className={`relative shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors duration-300 ${active ? "text-black" : "text-white/65 hover:text-white"
+                                    className={`relative shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition-colors duration-300 ${active ? "text-[#1A0505]" : "text-amber-300/65 hover:text-amber-200"
                                         }`}
                                 >
                                     {active && (
@@ -814,7 +691,7 @@ export default function MenuPage({ data }) {
                                         />
                                     )}
                                     {!active && (
-                                        <span className="absolute inset-0 rounded-full border border-white/10 bg-white/[0.03]" />
+                                        <span className="absolute inset-0 rounded-full border border-amber-400/10 bg-[#1A0505]/20" />
                                     )}
                                     <span className="relative">{cat}</span>
                                 </button>
@@ -834,9 +711,9 @@ export default function MenuPage({ data }) {
                                 initial={{ opacity: 0 }}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="text-center text-white/50 py-20"
+                                className="text-center text-amber-300/50 py-20"
                             >
-                                No dishes match your search.
+                                No dishes available currently.
                             </motion.p>
                         ) : (
                             <motion.div
@@ -858,9 +735,9 @@ export default function MenuPage({ data }) {
                                         }}
                                     >
                                         <div
-                                            className="relative h-full rounded-[1.7rem] bg-white/[0.05] backdrop-blur-2xl border border-white/10 overflow-hidden flex flex-col transition-shadow duration-300"
+                                            className="relative h-full rounded-[1.7rem] bg-[#1A0505]/40 backdrop-blur-2xl border border-amber-400/10 overflow-hidden flex flex-col transition-shadow duration-300"
                                             style={{
-                                                boxShadow: "0 18px 45px -20px rgba(0,0,0,0.6)",
+                                                boxShadow: "0 18px 45px -20px rgba(0,0,0,0.8)",
                                             }}
                                         >
                                             <div className="relative h-40 sm:h-44 overflow-hidden">
@@ -868,14 +745,18 @@ export default function MenuPage({ data }) {
                                                     src={item.image}
                                                     alt={item.name}
                                                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.15]"
+                                                    onError={(e) => {
+                                                        e.target.onerror = null;
+                                                        e.target.src = `https://placehold.co/600x600/2D0A0A/D4AF37?text=${item.name}`;
+                                                    }}
                                                 />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
-                                                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
+                                                <div className="absolute inset-0 bg-gradient-to-t from-[#1A0505]/80 via-[#1A0505]/10 to-transparent" />
+                                                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out bg-gradient-to-r from-transparent via-amber-400/15 to-transparent pointer-events-none" />
 
                                                 <span
                                                     className="absolute top-3 left-3 text-[10px] sm:text-[11px] font-semibold px-2.5 sm:px-3 py-1 rounded-full backdrop-blur-md max-w-[65%] truncate"
                                                     style={{
-                                                        background: "rgba(0,0,0,0.5)",
+                                                        background: "rgba(26,5,5,0.7)",
                                                         color: theme.accent,
                                                         border: `1px solid ${theme.accentSoft}`,
                                                     }}
@@ -885,10 +766,10 @@ export default function MenuPage({ data }) {
                                             </div>
 
                                             <div className="p-4 sm:p-5 flex flex-col gap-2 flex-1">
-                                                <h3 className="font-medium text-sm sm:text-base lg:text-lg leading-snug">
+                                                <h3 className="font-medium text-sm sm:text-base lg:text-lg leading-snug text-amber-100">
                                                     {item.name}
                                                 </h3>
-                                                <p className="text-xs text-white/45 leading-relaxed line-clamp-2">
+                                                <p className="text-xs text-amber-300/45 leading-relaxed line-clamp-2">
                                                     {deriveDescription(item)}
                                                 </p>
                                                 <div className="mt-auto flex items-center justify-between gap-3 pt-3">
@@ -909,7 +790,7 @@ export default function MenuPage({ data }) {
                 </main>
 
                 {/* ============================================================= */}
-                {/* Floating buttons — bottom right                                */}
+                {/* Floating buttons                                              */}
                 {/* ============================================================= */}
                 <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex flex-col gap-3 items-end">
                     <AnimatePresence>
@@ -919,7 +800,7 @@ export default function MenuPage({ data }) {
                                 animate={{ opacity: 1, scale: 1 }}
                                 exit={{ opacity: 0, scale: 0.6 }}
                                 onClick={scrollToTop}
-                                className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-2xl border border-white/10 bg-white/10 shadow-lg hover:scale-110 transition-transform overflow-hidden"
+                                className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center backdrop-blur-2xl border border-amber-400/10 bg-[#1A0505]/60 shadow-lg hover:scale-110 transition-transform overflow-hidden text-amber-400"
                                 aria-label="Scroll to top"
                             >
                                 <FaArrowUp />
@@ -928,92 +809,16 @@ export default function MenuPage({ data }) {
                     </AnimatePresence>
                 </div>
 
-                {/* ============================================================= */}
-                {/* Floating theme customizer — bottom left                       */}
-                {/* ============================================================= */}
-                <div ref={paletteRef} className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30">
-                    <AnimatePresence>
-                        {paletteOpen && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 16, scale: 0.92 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
-                                exit={{ opacity: 0, y: 16, scale: 0.92 }}
-                                transition={{ duration: 0.25 }}
-                                className="absolute bottom-16 left-0 w-[calc(100vw-2rem)] max-w-72 rounded-2xl border border-white/10 bg-black/70 backdrop-blur-2xl shadow-2xl p-4"
-                            >
-                                <div className="flex items-center justify-between mb-4">
-                                    <span className="text-sm font-semibold text-white/85">
-                                        Theme Customizer
-                                    </span>
-                                    <button
-                                        onClick={() => setPaletteOpen(false)}
-                                        className="text-white/40 hover:text-white transition-colors"
-                                        aria-label="Close theme palette"
-                                    >
-                                        <FaTimes size={12} />
-                                    </button>
-                                </div>
-                                <div className="flex flex-col gap-2">
-                                    {THEMES.map((t) => {
-                                        const selected = theme.id === t.id;
-                                        return (
-                                            <button
-                                                key={t.id}
-                                                onClick={() => {
-                                                    setTheme(t);
-                                                    setPaletteOpen(false);
-                                                }}
-                                                className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border transition-all duration-300 ${selected
-                                                    ? "border-white/20 bg-white/10"
-                                                    : "border-transparent hover:bg-white/5"
-                                                    }`}
-                                            >
-                                                <span
-                                                    className="w-9 h-9 rounded-lg shrink-0 border border-white/10"
-                                                    style={{
-                                                        background: `linear-gradient(135deg, ${t.stops[0]}, ${t.stops[1]}, ${t.stops[2]})`,
-                                                    }}
-                                                />
-                                                <span className="flex-1 text-left text-sm text-white/80">
-                                                    {t.label}
-                                                </span>
-                                                <span
-                                                    className={`w-2.5 h-2.5 rounded-full transition-opacity ${selected ? "opacity-100" : "opacity-0"
-                                                        }`}
-                                                    style={{ background: t.accent }}
-                                                />
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                    <button
-                        onClick={() => {
-                            setPaletteOpen((v) => !v);
-                        }}
-                        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full flex items-center justify-center shadow-lg backdrop-blur-2xl border border-white/10 hover:scale-110 transition-transform"
-                        style={{
-                            background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`,
-                            color: "#0B0B0F",
-                        }}
-                        aria-label="Open theme palette"
-                    >
-                        <FaPalette size={18} />
-                    </button>
-                </div>
-
                 <style>{`
-          .no-scrollbar::-webkit-scrollbar { display: none; }
-          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-          .line-clamp-2 {
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-          }
-        `}</style>
+                    .no-scrollbar::-webkit-scrollbar { display: none; }
+                    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+                    .line-clamp-2 {
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                    }
+                `}</style>
             </div>
         </>
     );
