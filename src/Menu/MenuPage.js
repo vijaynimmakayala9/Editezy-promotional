@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     FaPhone,
@@ -22,32 +22,31 @@ import {
     FaStar,
     FaClock,
     FaSearch,
+    FaExclamationTriangle,
 } from "react-icons/fa";
 import { FaXTwitter, FaTiktok, FaThreads } from "react-icons/fa6";
 
 /**
- * RestaurantMenu.jsx — Ultra Premium Edition
+ * RestaurantMenu.jsx — Ultra Premium Edition (Live API)
  *
- * All original business logic is untouched: category filtering, theme
- * switching + localStorage persistence, responsive grid, and floating
- * buttons. Only the UI layer is styled — layered aurora/mesh backgrounds,
- * noise texture, cinematic hero, sliding-indicator category tabs, and
- * redesigned product cards.
+ * Same UI/UX as before. Data now comes from the live API endpoint:
+ *   GET https://api.editezy.com/api/users/products/by-company-name/:companyName
  *
- * NEW: a premium full-screen loading screen is shown while the hero image
- * preloads (and for a minimum "brand moment" duration), then fades out
- * into the menu using AnimatePresence. Uses the same theme accent colors
- * so it feels like part of the same design system, not a generic spinner.
+ * The `companyName` prop (the qrToken / company slug, e.g. "PMSww") drives
+ * the fetch. A `data` prop can still be passed directly to bypass the
+ * network call entirely (useful for previews/tests) — if `data` is
+ * provided, no fetch happens.
  *
- * Social links are fully data-driven: `restaurant.social` can contain
- * any number of platforms (whatsapp, facebook, instagram, twitter,
- * youtube, linkedin, telegram, pinterest, snapchat, tiktok, threads,
- * discord, reddit, website, googleMaps, ...). Whatever keys are present
- * get rendered automatically with the right icon/brand color; anything
- * not in the known list still renders with a generic globe icon instead
- * of being silently dropped — so no platform needs special-casing and
- * nothing breaks if a key is missing.
+ * The raw API payload (company + products) is normalized into the exact
+ * shape the rest of the component already expects (companyName, image,
+ * mobile, email, social{}, products[]), so none of the rendering logic
+ * below had to change.
  */
+
+// ---------------------------------------------------------------------------
+// API config
+// ---------------------------------------------------------------------------
+const API_BASE_URL = "https://api.editezy.com/api/users/products/by-company-name";
 
 // ---------------------------------------------------------------------------
 // Social platform metadata — icon + label + brand color per known key.
@@ -96,123 +95,44 @@ const getSocialMeta = (key) =>
     SOCIAL_META[key.toLowerCase()] ?? { Icon: FaGlobe, label: key, color: null };
 
 // ---------------------------------------------------------------------------
-// Sample data (replace with real data, or pass via the `data` prop)
+// API → component data normalization
 // ---------------------------------------------------------------------------
-const SAMPLE_RESTAURANTS = [
-    {
-        companyName: "Spice Garden Restaurant",
-        cuisine: "North Indian · Mughlai · Tandoor",
-        hours: "12:00 PM – 11:30 PM",
-        rating: 4.8,
-        image:
-            "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1600&q=80",
-        mobile: "+91 9876543210",
-        email: "info@spicegarden.com",
-        social: {
-            whatsapp: "https://wa.me/919876543210",
-            facebook: "https://facebook.com/spicegarden",
-            instagram: "https://instagram.com/spicegarden",
-            twitter: "https://twitter.com/spicegarden",
-            youtube: "https://youtube.com/@spicegarden",
-            linkedin: "https://linkedin.com/company/spicegarden",
-            telegram: "https://t.me/spicegarden",
-            pinterest: "https://pinterest.com/spicegarden",
-            snapchat: "https://snapchat.com/add/spicegarden",
-            tiktok: "https://tiktok.com/@spicegarden",
-            threads: "https://www.threads.net/@spicegarden",
-            discord: "https://discord.gg/spicegarden",
-            reddit: "https://reddit.com/r/spicegarden",
-            website: "https://www.spicegarden.com",
-            googleMaps: "https://maps.google.com/?q=Spice+Garden+Restaurant",
-        },
-        products: [
-            {
-                category: "Starters",
-                name: "Paneer Tikka",
-                image:
-                    "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=700&q=80",
-                price: 249,
-            },
-            {
-                category: "Starters",
-                name: "Crispy Corn Chaat",
-                image:
-                    "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=700&q=80",
-                price: 199,
-            },
-            {
-                category: "Main Course",
-                name: "Butter Chicken",
-                image:
-                    "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=700&q=80",
-                price: 399,
-            },
-            {
-                category: "Main Course",
-                name: "Dal Makhani",
-                image:
-                    "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700&q=80",
-                price: 279,
-            },
-            {
-                category: "Main Course",
-                name: "Lucknowi Biryani",
-                image:
-                    "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700&q=80",
-                price: 349,
-            },
-            {
-                category: "Breads",
-                name: "Garlic Naan",
-                image:
-                    "https://images.unsplash.com/photo-1626200927460-6b8d1d3c1e5f?w=700&q=80",
-                price: 79,
-            },
-            {
-                category: "Beverages",
-                name: "Masala Chaas",
-                image:
-                    "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=700&q=80",
-                price: 89,
-            },
-            {
-                category: "Beverages",
-                name: "Virgin Mojito",
-                image:
-                    "https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=700&q=80",
-                price: 149,
-            },
-            {
-                category: "Desserts",
-                name: "Gulab Jamun",
-                image:
-                    "https://images.unsplash.com/photo-1601303516361-b1b9a9caf1b7?w=700&q=80",
-                price: 99,
-            },
-            {
-                category: "Desserts",
-                name: "Rasmalai",
-                image:
-                    "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&q=80",
-                price: 119,
-            },
-            {
-                category: "Desserts",
-                name: "Kesar Kulfi",
-                image:
-                    "https://images.unsplash.com/photo-1629385697093-eb2c3fdd8c25?w=700&q=80",
-                price: 109,
-            },
-            {
-                category: "Starters",
-                name: "Tandoori Mushroom",
-                image:
-                    "https://images.unsplash.com/photo-1626082929543-5bab48504010?w=700&q=80",
-                price: 229,
-            },
-        ],
-    },
-];
+
+// "LinkedIn" -> "linkedin", "Google Maps" -> "googlemaps", etc.
+const socialTitleToKey = (title = "") => title.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Converts the raw `/by-company-name/:companyName` API payload into the
+ * exact restaurant shape this component's UI was built around.
+ */
+const normalizeApiResponse = (apiResponse) => {
+    const company = apiResponse?.company || {};
+    const products = Array.isArray(apiResponse?.products) ? apiResponse.products : [];
+
+    const social = {};
+    (company.socialLinks || []).forEach(({ title, link }) => {
+        if (!title || !link) return;
+        social[socialTitleToKey(title)] = link;
+    });
+
+    return {
+        companyName: company.companyName || "Our Restaurant",
+        cuisine: company.description || "",
+        hours: "",
+        rating: null,
+        image: company.image || "",
+        mobile: company.mobileNumber || "",
+        email: company.email || "",
+        social,
+        products: products.map((p) => ({
+            category: p.categoryId?.name || "Menu",
+            name: p.name,
+            image: p.image,
+            price: p.price,
+            description: p.description,
+        })),
+    };
+};
 
 // ---------------------------------------------------------------------------
 // Theme palette — premium dark palettes, each with a full aurora gradient
@@ -413,11 +333,46 @@ function LoadingScreen({ theme, restaurantName }) {
 }
 
 // ---------------------------------------------------------------------------
+// Error screen — shown if the API request fails and no fallback data exists
+// ---------------------------------------------------------------------------
+function ErrorScreen({ theme, message, onRetry }) {
+    return (
+        <div
+            className={`min-h-screen w-full flex items-center justify-center bg-gradient-to-br ${theme.bg} text-white px-6`}
+        >
+            <div className="max-w-sm w-full text-center rounded-3xl border border-white/10 bg-white/[0.05] backdrop-blur-2xl p-8">
+                <div
+                    className="mx-auto mb-4 w-14 h-14 rounded-full flex items-center justify-center"
+                    style={{ background: `${theme.accent}22`, color: theme.accent }}
+                >
+                    <FaExclamationTriangle size={22} />
+                </div>
+                <h2 className="text-lg font-serif font-semibold mb-2">
+                    Couldn't load the menu
+                </h2>
+                <p className="text-sm text-white/50 mb-6">{message}</p>
+                <button
+                    onClick={onRetry}
+                    className="px-5 py-2.5 rounded-full text-sm font-medium"
+                    style={{
+                        background: `linear-gradient(135deg, ${theme.accent}, ${theme.accent2})`,
+                        color: "#0B0B0F",
+                    }}
+                >
+                    Try Again
+                </button>
+            </div>
+        </div>
+    );
+}
+
+// ---------------------------------------------------------------------------
 // Component
 // ---------------------------------------------------------------------------
-export default function MenuPage({ data }) {
-    const restaurants = data && data.length ? data : SAMPLE_RESTAURANTS;
-    const restaurant = restaurants[0];
+export default function MenuPage({ data, companyName = "PMSww" }) {
+    const [restaurant, setRestaurant] = useState(data && data.length ? data[0] : null);
+    const [fetchError, setFetchError] = useState(null);
+    const [fetchAttempt, setFetchAttempt] = useState(0);
 
     const [theme, setTheme] = useState(THEMES[0]);
     const [paletteOpen, setPaletteOpen] = useState(false);
@@ -426,6 +381,47 @@ export default function MenuPage({ data }) {
     const [showScrollTop, setShowScrollTop] = useState(false);
     const [isLoading, setIsLoading] = useState(true);
     const paletteRef = useRef(null);
+
+    // -------------------------------------------------------------------
+    // Fetch live data from the API, unless `data` was passed in directly.
+    // -------------------------------------------------------------------
+    useEffect(() => {
+        if (data && data.length) {
+            setRestaurant(data[0]);
+            return;
+        }
+
+        let cancelled = false;
+        setFetchError(null);
+
+        const fetchMenu = async () => {
+            try {
+                const res = await fetch(`${API_BASE_URL}/${encodeURIComponent(companyName)}`);
+                if (!res.ok) {
+                    throw new Error(`Request failed with status ${res.status}`);
+                }
+                const json = await res.json();
+                if (!json?.success) {
+                    throw new Error(json?.message || "Menu data unavailable");
+                }
+                if (!cancelled) {
+                    setRestaurant(normalizeApiResponse(json));
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setFetchError(
+                        err?.message || "Something went wrong while loading the menu."
+                    );
+                }
+            }
+        };
+
+        fetchMenu();
+        return () => {
+            cancelled = true;
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [data, companyName, fetchAttempt]);
 
     // Load saved theme on mount
     useEffect(() => {
@@ -451,8 +447,15 @@ export default function MenuPage({ data }) {
 
     // Loading screen: hide once the hero image has preloaded AND the
     // minimum "brand moment" duration has elapsed, whichever is later.
-    // Falls back gracefully if the image fails to load or is missing.
+    // Waits for the API response (restaurant/fetchError) before it even
+    // starts trying to preload an image.
     useEffect(() => {
+        if (!restaurant && !fetchError) return; // still waiting on the API
+        if (fetchError) {
+            setIsLoading(false);
+            return;
+        }
+
         let isMounted = true;
         const startedAt = Date.now();
 
@@ -484,7 +487,7 @@ export default function MenuPage({ data }) {
             isMounted = false;
         };
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
+    }, [restaurant, fetchError]);
 
     // Lock background scroll while the loading screen is visible
     useEffect(() => {
@@ -516,11 +519,13 @@ export default function MenuPage({ data }) {
     }, []);
 
     const categories = useMemo(() => {
+        if (!restaurant) return ["All"];
         const set = new Set(restaurant.products.map((p) => p.category));
         return ["All", ...Array.from(set)];
     }, [restaurant]);
 
     const filteredProducts = useMemo(() => {
+        if (!restaurant) return [];
         return restaurant.products.filter((p) => {
             const matchesCategory =
                 activeCategory === "All" || p.category === activeCategory;
@@ -535,7 +540,7 @@ export default function MenuPage({ data }) {
     // restaurant.social, in a sensible preferred order, with any unknown
     // key still rendering (generic globe icon) instead of being dropped.
     const socialLinks = useMemo(() => {
-        const entries = Object.entries(restaurant.social || {}).filter(
+        const entries = Object.entries(restaurant?.social || {}).filter(
             ([, url]) => !!url
         );
         entries.sort(([a], [b]) => {
@@ -549,6 +554,30 @@ export default function MenuPage({ data }) {
     }, [restaurant]);
 
     const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
+
+    const retry = useCallback(() => {
+        setRestaurant(null);
+        setFetchError(null);
+        setIsLoading(true);
+        setFetchAttempt((n) => n + 1);
+    }, []);
+
+    // -------------------------------------------------------------------
+    // Error state — API failed and there's no data to show
+    // -------------------------------------------------------------------
+    if (fetchError && !restaurant) {
+        return <ErrorScreen theme={theme} message={fetchError} onRetry={retry} />;
+    }
+
+    // Still waiting on the very first API response — reuse the same
+    // premium loading screen with a neutral title.
+    if (!restaurant) {
+        return (
+            <div className={`min-h-screen w-full bg-gradient-to-br ${theme.bg}`}>
+                <LoadingScreen theme={theme} restaurantName="Loading Menu" />
+            </div>
+        );
+    }
 
     const primaryWhatsapp =
         restaurant.social?.whatsapp || restaurant.social?.Whatsapp;
@@ -651,7 +680,11 @@ export default function MenuPage({ data }) {
                                     <h1 className="text-2xl sm:text-4xl lg:text-5xl font-serif font-semibold tracking-tight leading-tight break-words">
                                         {restaurant.companyName}
                                     </h1>
-
+                                    {restaurant.cuisine && (
+                                        <p className="mt-1 text-sm text-white/50 line-clamp-2">
+                                            {restaurant.cuisine}
+                                        </p>
+                                    )}
                                 </div>
                             </div>
 
@@ -891,36 +924,6 @@ export default function MenuPage({ data }) {
                             </motion.button>
                         )}
                     </AnimatePresence>
-                    {/* {restaurant.mobile && (
-                        <motion.a
-                            href={`tel:${restaurant.mobile}`}
-                            animate={{ y: [0, -6, 0] }}
-                            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-                            className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform overflow-hidden"
-                            style={{ background: theme.accent, color: "#0B0B0F" }}
-                            aria-label="Call restaurant"
-                        >
-                            <FaPhone />
-                        </motion.a>
-                    )}
-                    {primaryWhatsapp && (
-                        <motion.a
-                            href={primaryWhatsapp}
-                            target="_blank"
-                            rel="noreferrer"
-                            animate={{ y: [0, -6, 0] }}
-                            transition={{
-                                duration: 3.4,
-                                repeat: Infinity,
-                                ease: "easeInOut",
-                                delay: 0.4,
-                            }}
-                            className="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full flex items-center justify-center bg-green-500 text-white shadow-lg hover:scale-110 transition-transform overflow-hidden"
-                            aria-label="WhatsApp restaurant"
-                        >
-                            <FaWhatsapp />
-                        </motion.a>
-                    )} */}
                 </div>
 
                 {/* ============================================================= */}
@@ -956,9 +959,8 @@ export default function MenuPage({ data }) {
                                                 key={t.id}
                                                 onClick={() => {
                                                     setTheme(t);
-                                                    setPaletteOpen();
-                                                }
-                                                }
+                                                    setPaletteOpen(false);
+                                                }}
                                                 className={`flex items-center gap-3 rounded-xl px-3 py-2.5 border transition-all duration-300 ${selected
                                                     ? "border-white/20 bg-white/10"
                                                     : "border-transparent hover:bg-white/5"

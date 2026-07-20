@@ -12,7 +12,7 @@ function App() {
       {/* Google Translate Widget at the Top */}
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/menu" element={<MenuPage/>}/>
+        <Route path="/qr/scan/:campanyName" element={<MenuPage/>}/>
         <Route path="/demo" element={<DemoPage />} />
         <Route path="/price" element={<PricingCart />} />
         <Route path="/terms-and-conditions" element={<TermCondition />} />
