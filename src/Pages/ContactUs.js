@@ -90,7 +90,7 @@ const ContactUs = () => {
                   </div>
                   <div>
                     <p className="text-gray-400 text-sm">Call Us</p>
-                    <p className="text-xl text-white font-semibold">+91 984 900 8143</p>
+                    <p className="text-xl text-white font-semibold">+91 9182971816 </p>
                   </div>
                 </div>
                 
@@ -100,7 +100,7 @@ const ContactUs = () => {
                   </div>
                   <div>
                     <p className="text-gray-400 text-sm">Email Us</p>
-                    <p className="text-lg text-white">businessbadavo@gmail.com</p>
+                    <p className="text-lg text-white">editezy.contact@gmail.com</p>
                     <p className="text-gray-400 mt-1">Available from 9 AM to 5 PM</p>
                   </div>
                 </div>

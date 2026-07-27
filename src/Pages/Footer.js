@@ -144,7 +144,7 @@ const Footer = () => {
                     </div>
                     <div>
                       <p className="text-gray-500 text-xs">Phone</p>
-                      <p className="text-gray-300 font-semibold">+91 984 900 8143</p>
+                      <p className="text-gray-300 font-semibold">+91 9182971816 </p>
                     </div>
                   </div>
                   
@@ -154,7 +154,7 @@ const Footer = () => {
                     </div>
                     <div>
                       <p className="text-gray-500 text-xs">Email</p>
-                      <p className="text-gray-300 font-semibold">businessbadavo@gmail.com</p>
+                      <p className="text-gray-300 font-semibold">editezy.contact@gmail.com</p>
                     </div>
                   </div>
 

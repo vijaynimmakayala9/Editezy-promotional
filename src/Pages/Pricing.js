@@ -222,8 +222,8 @@ const PricingCart = () => {
         <div className="text-center mt-12">
           <p className="text-gray-500 text-sm">
             Have questions? Contact us at{" "}
-            <a href="mailto:businessbadavo@gmail.com" className="text-purple-400 hover:text-purple-300 transition-colors">
-              businessbadavo@gmail.com
+            <a href="mailto:editezy.contact@gmail.com" className="text-purple-400 hover:text-purple-300 transition-colors">
+              editezy.contact@gmail.com
             </a>
           </p>
         </div>
